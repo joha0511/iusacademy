@@ -1,0 +1,32 @@
+# =====================
+# Archivos del sistema
+# =====================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =====================
+# Archivos de logs
+# =====================
+*.log
+*.sql
+*.sqlite
+
+# =====================
+# Caché y temporales
+# =====================
+cache/
+tmp/
+vendor/
+node_modules/
+
+# =====================
+# Configuración de VS Code
+# =====================
+.vscode/
+
+# =====================
+# Archivos sensibles
+# =====================
+db/conexion.php
+.env
