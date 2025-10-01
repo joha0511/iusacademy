@@ -1,0 +1,336 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex; 
+    min-height: 100vh; 
+    font-family: Arial, sans-serif;
+    background-color: #ddd; 
+}
+
+
+.nav {
+    width: 250px;
+    background: #191824;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    position: fixed; /* Fija el navbar en su lugar */
+    top: 0;
+    left: 0;
+}
+
+.list {
+    list-style: none; 
+    padding: 0;
+    margin: 0;
+}
+
+.list_item {
+    position: relative;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.list_button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px; 
+    color: #303440;
+    cursor: pointer;
+}
+
+.list_button:hover {
+    background: #fe6141; 
+    border-radius: 6px;
+}
+
+.list_img {
+    width: 20px;
+    height: 20px; 
+}
+
+.nav_link {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    flex: 1; 
+}
+
+
+.list_arrow {
+    margin-left: auto; 
+    transition: transform 0.3s ease;
+}
+
+.arrow .list_arrow {
+    transform: rotate(90deg); 
+}
+
+
+.list_show {
+    height: 0; 
+    overflow: hidden; 
+    transition: height 0.4s ease; 
+    border-left: 2px solid #ddd; 
+    margin-left: 20px; 
+}
+
+.list_inside {
+    padding: 10px 20px;
+    margin-bottom: 8px;
+}
+
+.nav_link--inside {
+    color: white; 
+    font-size: 14px; 
+    padding-left: 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: block;
+}
+
+.nav_link--inside:hover {
+    background: #fe6141;
+    border-radius: 6px;
+}
+
+.content {
+    flex-grow: 1; 
+    background: #ddd;
+    margin-left: 265px; /* Deja espacio para el navbar */
+    margin-right: 15px;
+    padding-top: 20px;
+    overflow-y: auto; 
+    /*box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); Es pa q este levantadito*/ 
+}
+
+.content h1 {
+    margin-bottom: 20px;
+    color: #303440;
+    font-size: 28px;
+    text-align: center;
+}
+
+.timeline-container {
+    display: grid; 
+    grid-template-columns: repeat(5, 1fr); 
+    gap: 80px; 
+    margin-top: 20px;
+    width: 100%;
+}
+
+.faq-container {
+    margin-bottom: 30px; /* Espacio debajo del acordeón */
+    padding: 20px;
+    background: #fff; /* Fondo blanco */
+    border-radius: 10px; /* Bordes redondeados */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra ligera */
+    display: flex; /* Coloca los elementos en fila */
+    gap: 20px; /* Espaciado entre las preguntas */
+    justify-content: center; /* Centra las preguntas horizontalmente */
+    flex-wrap: wrap; /* Permite que las preguntas bajen si no caben en una línea */
+}
+
+.faq-item {
+    flex: 1; /* Hace que cada pregunta ocupe el mismo espacio */
+    max-width: 45%; /* Ajusta el ancho máximo de cada pregunta */
+    margin-bottom: 0; /* Elimina el espacio vertical entre preguntas */
+    border: 1px solid #ddd; /* Bordes individuales */
+    border-radius: 8px; /* Bordes redondeados */
+}
+
+.faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    color: #303440;
+    transition: background-color 0.3s ease;
+}
+
+.faq-question:hover {
+    background: #f6f8fa; /* Fondo al pasar el mouse */
+    border-radius: 8px;
+}
+
+.faq-answer {
+    display: none; /* Oculta la respuesta por defecto */
+    padding: 10px 15px;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.faq-item.active .faq-answer {
+    display: block; /* Muestra la respuesta al hacer clic */
+}
+
+.faq-toggle {
+    font-size: 20px;
+    font-weight: bold;
+    color: #888;
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-toggle {
+    transform: rotate(45deg); /* Cambia el símbolo "+" a "x" al expandir */
+    color: #303440;
+}
+
+
+.timeline-item {
+    text-align: center;
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.timeline-item:hover {
+    transform: translateY(-5px); 
+}
+
+.circle-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #ddd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    cursor: pointer;
+    margin: 0 auto 10px;
+}
+
+.title {
+    font-weight: bold;
+    margin: 10px;
+    font-size: 16px;
+    color: #333;
+}
+
+.description {
+    font-size: 14px;
+    color: #555;
+}
+
+.checkbox-list ul {
+    list-style: none; 
+    padding: 0;
+    margin: 0;
+    margin-top: 5px;
+}
+
+.checkbox-list li {
+    display: flex; 
+    flex-direction: column;
+    align-items: flex-start; 
+    margin-bottom: 15px; 
+}
+
+.checkbox-list .example-link {
+    font-size: 14px; /* Tamaño más pequeño para el enlace */
+    color: #551A8B; /* Color del enlace */
+    text-decoration: none; /* Elimina el subrayado */
+    margin-top: 2px; /* Espacio superior para separarlo del checkbox */
+    margin-left: 40px; /* Ajusta la posición del enlace hacia la izquierda */
+}
+
+.checkbox-list .example-link:hover {
+    text-decoration: underline; /* Subraya el enlace al pasar el mouse */
+}
+
+.checkbox-list input[type="checkbox"] {
+    width: 20px; 
+    height: 20px; 
+    margin-right: 10px; 
+    cursor: pointer; 
+}
+
+.checkbox-list label {
+    display: flex;
+    align-items: center;
+    font-size: 16px;
+    color: #333;
+    cursor: pointer; 
+    line-height: 1.5; 
+    text-align: justify; 
+}
+
+.checkbox-list input[type="checkbox"] {
+    margin-right: 10px; 
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.checkbox-list input[type="checkbox"]:checked + span {
+    text-decoration: line-through; 
+    color: #888;
+}
+
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content h2 {
+    font-size: 20px;
+    margin-bottom: 15px; 
+    font-weight: bold;
+    text-align: center;
+}
+
+.modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    width: 450px;
+    max-width: 90%;
+    text-align: center;
+    position: relative;
+}
+
+.modal-content a {
+    display: block; 
+    margin-top: 10px; 
+    font-size: 16px; 
+    text-align: center;
+    color: #551A8B; 
+    text-decoration: none; 
+}
+
+.modal-content a:hover {
+    text-decoration: underline; 
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    cursor: pointer;
+}

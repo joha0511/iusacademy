@@ -1,0 +1,89 @@
+/* General */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+h1{
+    text-align: center;
+}
+
+.sub-alcaldias {
+    padding: 20px;
+    background-color: #fff;
+}
+
+.sub-alcaldias h2 {
+    text-align: center;
+    color: #e91e63; 
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* Contenedor de las tarjetas */
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsivo */
+    gap: 20px; /* Espaciado entre tarjetas */
+}
+
+/* Estilo de las tarjetas */
+.card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden; /* Evita desbordamientos */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Eleva ligeramente la tarjeta */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* Incrementa la sombra */
+}
+
+/* Imagen */
+.card-image {
+    width: 100%;
+    height: 200px; /* Ajusta según el tamaño que desees */
+    object-fit: cover; /* Mantiene las proporciones */
+}
+
+/* Contenido */
+.card-content {
+    padding: 15px;
+    text-align: left;
+}
+
+.card-content h3 {
+    color: #333;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.card-content p {
+    color: #555;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+/* Botón */
+.card-button {
+    display: inline-block;
+    background-color: #e91e63; /* Color del botón */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    margin-top: 10px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+.card-button:hover {
+    background-color: #c2185b; /* Color más oscuro al pasar el mouse */
+}

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador Estudiantil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="../styles/tablero.css" rel="stylesheet">
+    <link href="../styles/menu.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Menú Lateral -->
+    <nav class="nav">
+        <ul class="list">
+            <li class="list_item">
+                <div class="list_button">
+                    <i class="fa-solid fa-house" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Inicio</a>
+                </div>
+            </li>
+            
+            <li class="list_item list_item--click">
+                <div class="list_button list_button--click">
+                    <i class="fa-solid fa-scale-balanced" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Juicios</a>
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAQRJREFUSEvt1jGKwkAYxfH/LFh4KFdQ8QR22+1FbD2ENlpZewJLtbHZcyys9k8GIowhMPNNRsOCaRPy472Z+RJHR5fryOUNv6z5/1G1pB4wBxbOuWubepITS+oDO2AMnIBRG9wC74HPIOURmDjnLjnJLfAM2AIfAeSTe/zPiifD/sWSvoB1DT8DQytugkviZjjAN/Aw+UzJs+AK/waWDbjf7b+xNc+GA3xVQ36AQQwvAddTPxeW1FR1EuobykpcHaumzZW0vllwqbNsSlwKNSWW1DQyTWc33P3JiSXVPxIHYGodlXfcAnfzWawGxut/BGIj0Ho/uWrri2PPv+FYQ8Xud1b1DbgGah88sBnaAAAAAElFTkSuQmCC" class="list_arrow"/>
+                </div>
+
+                <ul class="list_show">
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Activos</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Histórico</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="list_item list_item--click">
+                <div class="list_button list_button--click">
+                    <i class="fa-solid fa-chart-line" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Desempeño</a>
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAQRJREFUSEvt1jGKwkAYxfH/LFh4KFdQ8QR22+1FbD2ENlpZewJLtbHZcyys9k8GIowhMPNNRsOCaRPy472Z+RJHR5fryOUNv6z5/1G1pB4wBxbOuWubepITS+oDO2AMnIBRG9wC74HPIOURmDjnLjnJLfAM2AIfAeSTe/zPiifD/sWSpoB1DT8DQytugkviZjjAN/Aw+UzJs+AK/waWDbjf7b+xNc+GA3xVQ36AQQwvAddTPxeW1FR1EuobykpcHaumzZW0vllwqbNsSlwKNSWW1DQyTWc33P3JiSXVPxIHYGodlXfcAnfzWawGxut/BGIj0Ho/uWrri2PPv+FYQ8Xud1b1DbgGah88sBnaAAAAAElFTkSuQmCC" class="list_arrow"/>
+                </div>
+
+                <ul class="list_show">
+                    <li class="list_inside">
+                        <a href="../pages/reportes.html" class="nav_link nav_link--inside">Análisis</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Comparativas</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="list_item">
+                <div class="list_button">
+                    <i class="fa-solid fa-file-lines" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Documentos</a>
+                </div>
+            </li>
+            <li class="list_item">
+                <div class="list_button">
+                    <i class="fa-solid fa-file-lines" style="color: #ffffff;"></i>
+                    <a href="../pages/tablero.html" class="nav_link">Notas</a>
+                </div>
+            </li>
+
+            <li class="list_item">
+                <div class="list_button">
+                    <i class="fa-solid fa-gear" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Configuración</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="content">
+        <h1>📚 Organizador Estudiantil</h1>
+        
+        <div class="header">
+            <h2>Mis Notas</h2>
+            <button class="btn-agregar" id="btnAgregar">+ Agregar Nota</button>
+        </div>
+        
+        <div class="container">
+            <div class="notas-section">
+                <div class="notas-container" id="notasContainer">
+                    <!-- Las notas se agregarán aquí -->
+                </div>
+            </div>
+            
+            <div class="calendar-section">
+                <div class="month-navigation">
+                    <button class="btn-month" id="prevMonth">&lt;</button>
+                    <h3 class="month-title" id="monthTitle"></h3>
+                    <button class="btn-month" id="nextMonth">&gt;</button>
+                </div>
+                <table class="calendar" id="calendar">
+                    <thead>
+                        <tr>
+                            <th>Dom</th>
+                            <th>Lun</th>
+                            <th>Mar</th>
+                            <th>Mié</th>
+                            <th>Jue</th>
+                            <th>Vie</th>
+                            <th>Sáb</th>
+                        </tr>
+                    </thead>
+                    <tbody id="calendar-body">
+                        <!-- El calendario se generará aquí -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Modal para agregar/editar notas -->
+        <div id="modalNota" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle">Agregar Nueva Nota</h2>
+                <form id="formNota">
+                    <input type="hidden" id="notaId">
+                    <div class="form-group">
+                        <label for="tipo">Tipo:</label>
+                        <select id="tipo" required>
+                            <option value="">Selecciona un tipo...</option>
+                            <option value="tarea">Tarea</option>
+                            <option value="pregunta">Pregunta</option>
+                            <option value="recordatorio">Recordatorio</option>
+                            <option value="examen">Examen</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="titulo">Título:</label>
+                        <input type="text" id="titulo" placeholder="Ej: Investigacion" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="descripcion">Descripción:</label>
+                        <textarea id="descripcion" placeholder="Detalles de la tarea, pregunta o recordatorio..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fecha">Fecha límite (opcional):</label>
+                        <input type="date" id="fecha">
+                    </div>
+                    
+                    <button type="submit" class="btn-submit" id="submitBtn">Guardar Nota</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Modal para ver notas de un día específico -->
+        <div id="notesDayModal" class="notes-day-modal">
+            <div class="notes-day-content">
+                <div class="notes-day-header">
+                    <h3 class="notes-day-title" id="notesDayTitle"></h3>
+                    <span class="close" id="closeNotesDay">&times;</span>
+                </div>
+                <div class="notes-list" id="notesDayList">
+                    <!-- Las notas del día se mostrarán aquí -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables
+        let notas = JSON.parse(localStorage.getItem('notas')) || [];
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        let editingNoteId = null;
+        
+        // Elementos del DOM
+        const btnAgregar = document.getElementById('btnAgregar');
+        const modal = document.getElementById('modalNota');
+        const modalTitle = document.getElementById('modalTitle');
+        const formNota = document.getElementById('formNota');
+        const notaIdInput = document.getElementById('notaId');
+        const submitBtn = document.getElementById('submitBtn');
+        const span = document.getElementsByClassName('close')[0];
+        const notasContainer = document.getElementById('notasContainer');
+        const calendarBody = document.getElementById('calendar-body');
+        const monthTitle = document.getElementById('monthTitle');
+        const prevMonthBtn = document.getElementById('prevMonth');
+        const nextMonthBtn = document.getElementById('nextMonth');
+        const notesDayModal = document.getElementById('notesDayModal');
+        const notesDayTitle = document.getElementById('notesDayTitle');
+        const notesDayList = document.getElementById('notesDayList');
+        const closeNotesDay = document.getElementById('closeNotesDay');
+        
+        // Abrir modal para agregar nota
+        btnAgregar.onclick = function() {
+            editingNoteId = null;
+            modalTitle.textContent = "Agregar Nueva Nota";
+            submitBtn.textContent = "Guardar Nota";
+            formNota.reset();
+            modal.style.display = "block";
+        }
+        
+        // Cerrar modal
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+        
+        // Cerrar modal de notas del día
+        closeNotesDay.onclick = function() {
+            notesDayModal.style.display = "none";
+        }
+        
+        // Cerrar modales al hacer clic fuera
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+            if (event.target == notesDayModal) {
+                notesDayModal.style.display = "none";
+            }
+        }
+        
+        // Navegación del calendario
+        prevMonthBtn.addEventListener('click', () => {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            generarCalendario();
+        });
+        
+        nextMonthBtn.addEventListener('click', () => {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            generarCalendario();
+        });
+        
+        // Generar calendario
+        function generarCalendario() {
+            const primerDia = new Date(currentYear, currentMonth, 1).getDay();
+            const ultimoDia = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const hoy = new Date();
+            const esMesActual = currentMonth === hoy.getMonth() && currentYear === hoy.getFullYear();
+            
+            // Actualizar título del mes
+            const opciones = { month: 'long', year: 'numeric' };
+            monthTitle.textContent = new Date(currentYear, currentMonth).toLocaleDateString('es-ES', opciones);
+            
+            let fecha = 1;
+            let html = '';
+            
+            for (let i = 0; i < 6; i++) {
+                if (fecha > ultimoDia) break;
+                
+                html += '<tr>';
+                
+                for (let j = 0; j < 7; j++) {
+                    if (i === 0 && j < primerDia) {
+                        html += '<td></td>';
+                    } else if (fecha > ultimoDia) {
+                        html += '<td></td>';
+                    } else {
+                        const clase = esMesActual && fecha === hoy.getDate() ? 'today' : '';
+                        const fechaCompleta = new Date(currentYear, currentMonth, fecha);
+                        const tieneNotas = notas.some(nota => {
+                            if (!nota.fechaLimite) return false;
+                            const notaFecha = new Date(nota.fechaLimite);
+                            return notaFecha.getDate() === fecha && 
+                                   notaFecha.getMonth() === currentMonth && 
+                                   notaFecha.getFullYear() === currentYear;
+                        });
+                        
+                        const tieneNotasClase = tieneNotas ? 'has-note' : '';
+                        
+                        html += `
+                            <td class="${clase} ${tieneNotasClase}" data-date="${fechaCompleta.toISOString()}">
+                                <span class="calendar-day">${fecha}</span>
+                                ${tieneNotas ? '<span class="calendar-note-indicator"></span>' : ''}
+                            </td>
+                        `;
+                        fecha++;
+                    }
+                }
+                
+                html += '</tr>';
+            }
+            
+            calendarBody.innerHTML = html;
+            
+            // Agregar event listeners a los días con notas
+            document.querySelectorAll('.has-note').forEach(cell => {
+                cell.addEventListener('click', function() {
+                    const date = new Date(this.getAttribute('data-date'));
+                    mostrarNotasDelDia(date);
+                });
+            });
+        }
+        
+        // Mostrar notas de un día específico
+        function mostrarNotasDelDia(date) {
+            const fechaStr = date.toLocaleDateString('es-ES', { 
+                weekday: 'long', 
+                day: 'numeric', 
+                month: 'long', 
+                year: 'numeric' 
+            });
+            
+            notesDayTitle.textContent = `Notas para el ${fechaStr}`;
+            
+            const notasDelDia = notas.filter(nota => {
+                if (!nota.fechaLimite) return false;
+                const notaFecha = new Date(nota.fechaLimite);
+                return notaFecha.getDate() === date.getDate() && 
+                       notaFecha.getMonth() === date.getMonth() && 
+                       notaFecha.getFullYear() === date.getFullYear();
+            });
+            
+            if (notasDelDia.length === 0) {
+                notesDayList.innerHTML = '<p class="no-notes">No hay notas para este día.</p>';
+            } else {
+                notesDayList.innerHTML = '';
+                
+                notasDelDia.forEach(nota => {
+                    const tipoInfo = obtenerTipoInfo(nota.tipo);
+                    
+                    const notaElement = document.createElement('div');
+                    notaElement.className = 'note-day-item';
+                    notaElement.style.borderLeftColor = tipoInfo.color;
+                    
+                    notaElement.innerHTML = `
+                        <h4>${nota.titulo}</h4>
+                        <p>${nota.descripcion}</p>
+                        <p><small>Tipo: ${tipoInfo.nombre}</small></p>
+                    `;
+                    
+                    notesDayList.appendChild(notaElement);
+                });
+            }
+            
+            notesDayModal.style.display = "block";
+        }
+        
+        // Mostrar notas
+        function mostrarNotas() {
+            notasContainer.innerHTML = '';
+            
+            if (notas.length === 0) {
+                notasContainer.innerHTML = '<p>No hay notas aún. Agrega tu primera nota!</p>';
+                return;
+            }
+            
+            // Ordenar notas por fecha (más recientes primero)
+            notas.sort((a, b) => new Date(b.fechaCreacion) - new Date(a.fechaCreacion));
+            
+            notas.forEach((nota, index) => {
+                const notaElement = document.createElement('div');
+                notaElement.className = `nota nota-${nota.tipo}`;
+                
+                const tipoInfo = obtenerTipoInfo(nota.tipo);
+                
+                // Formatear fechas
+                const fechaCreacion = new Date(nota.fechaCreacion).toLocaleString('es-ES', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                let fechaLimiteHTML = '';
+                if (nota.fechaLimite) {
+                    const fechaLimite = new Date(nota.fechaLimite).toLocaleDateString('es-ES', {
+                        weekday: 'long',
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    });
+                    fechaLimiteHTML = `<p><strong>📅 Fecha límite:</strong> ${fechaLimite}</p>`;
+                }
+                
+                notaElement.innerHTML = `
+                    <div class="nota-acciones">
+                        <button class="btn-accion btn-editar" data-id="${index}">✏️</button>
+                        <button class="btn-accion btn-eliminar" data-id="${index}">🗑️</button>
+                    </div>
+                    <span class="nota-tipo ${tipoInfo.clase}">${tipoInfo.nombre}</span>
+                    <h3>${nota.titulo}</h3>
+                    <p>${nota.descripcion}</p>
+                    ${fechaLimiteHTML}
+                    <p class="nota-fecha">📝 ${fechaCreacion}</p>
+                `;
+                
+                notasContainer.appendChild(notaElement);
+            });
+            
+            // Agregar event listeners a los botones de editar y eliminar
+            document.querySelectorAll('.btn-editar').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    editarNota(id);
+                });
+            });
+            
+            document.querySelectorAll('.btn-eliminar').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    eliminarNota(id);
+                });
+            });
+        }
+        
+        // Obtener información del tipo de nota
+        function obtenerTipoInfo(tipo) {
+            const tipos = {
+                'tarea': { nombre: 'Tarea', clase: 'tarea-badge', color: '#a7c5eb' },
+                'pregunta': { nombre: 'Pregunta', clase: 'pregunta-badge', color: '#f6c6ea' },
+                'recordatorio': { nombre: 'Recordatorio', clase: 'recordatorio-badge', color: '#c6f6d5' },
+                'examen': { nombre: 'Examen', clase: 'examen-badge', color: '#fed7aa' },
+                'otro': { nombre: 'Nota', clase: 'otro-badge', color: '#e9d5ff' }
+            };
+            
+            return tipos[tipo] || tipos['otro'];
+        }
+        
+        // Editar nota
+        function editarNota(id) {
+            const nota = notas[id];
+            editingNoteId = id;
+            
+            modalTitle.textContent = "Editar Nota";
+            submitBtn.textContent = "Actualizar Nota";
+            
+            document.getElementById('tipo').value = nota.tipo;
+            document.getElementById('titulo').value = nota.titulo;
+            document.getElementById('descripcion').value = nota.descripcion;
+            document.getElementById('fecha').value = nota.fechaLimite || '';
+            notaIdInput.value = id;
+            
+            modal.style.display = "block";
+        }
+        
+        // Eliminar nota
+        function eliminarNota(id) {
+            if (confirm('¿Estás seguro de que quieres eliminar esta nota?')) {
+                notas.splice(id, 1);
+                guardarNotas();
+                mostrarNotas();
+                generarCalendario();
+            }
+        }
+        
+        // Guardar notas en localStorage
+        function guardarNotas() {
+            localStorage.setItem('notas', JSON.stringify(notas));
+        }
+        
+        // Guardar nota (agregar o editar)
+        formNota.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nuevaNota = {
+                tipo: document.getElementById('tipo').value,
+                titulo: document.getElementById('titulo').value,
+                descripcion: document.getElementById('descripcion').value,
+                fechaLimite: document.getElementById('fecha').value || null,
+                fechaCreacion: editingNoteId !== null ? notas[editingNoteId].fechaCreacion : new Date().toISOString()
+            };
+            
+            if (editingNoteId !== null) {
+                // Editar nota existente
+                notas[editingNoteId] = nuevaNota;
+            } else {
+                // Agregar nueva nota
+                notas.push(nuevaNota);
+            }
+            
+            guardarNotas();
+            formNota.reset();
+            modal.style.display = "none";
+            mostrarNotas();
+            generarCalendario();
+        });
+        
+        // Inicializar
+        generarCalendario();
+        mostrarNotas();
+
+        // Script para el menú desplegable
+        document.addEventListener('DOMContentLoaded', () => {
+            const listItems = document.querySelectorAll('.list_item--click');
+
+            listItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const listButton = item.querySelector('.list_button--click');
+                    const listShow = item.querySelector('.list_show');
+                    
+                    // Cerrar otros menús abiertos
+                    listItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.querySelector('.list_show').style.height = '0';
+                            otherItem.querySelector('.list_arrow').classList.remove('arrow');
+                        }
+                    });
+
+                    // Alternar el menú actual
+                    const height = listShow.style.height === '0px' || listShow.style.height === '' ? 
+                                  `${listShow.scrollHeight}px` : '0';
+                    
+                    listShow.style.height = height;
+                    listButton.querySelector('.list_arrow').classList.toggle('arrow');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

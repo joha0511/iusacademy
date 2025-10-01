@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat con IA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="../styles/menu.css" rel="stylesheet">
+    <style>
+        /* Estilos del menú lateral */
+        .nav {
+            width: 250px;
+            height: 100vh;
+            background-color: #2c3e50;
+            position: fixed;
+            left: 0;
+            top: 0;
+            color: white;
+            overflow-y: auto;
+        }
+        
+        .list {
+            width: 100%;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+        }
+        
+        .list_item {
+            width: 100%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+        
+        .list_button {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            transition: all 0.3s;
+        }
+        
+        .list_button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav_link {
+            color: white;
+            text-decoration: none;
+            margin-left: 10px;
+        }
+        
+        .list_arrow {
+            margin-left: auto;
+            transition: transform 0.3s;
+        }
+        
+        .list_show {
+            display: none;
+            background-color: #34495e;
+            list-style: none;
+            padding: 0;
+        }
+        
+        .list_inside {
+            padding: 10px 20px 10px 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav_link--inside {
+            font-size: 0.9em;
+        }
+        
+        .list_inside:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .list_item--click {
+            cursor: pointer;
+        }
+        
+        .list_button--click {
+            cursor: pointer;
+        }
+        
+        .arrow .list_arrow {
+            transform: rotate(90deg);
+        }
+        
+        /* Estilos del chat */
+        #chat-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 350px;
+            height: 500px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+            z-index: 1000;
+        }
+        
+        #chat-header {
+            background: #6200ea;
+            color: white;
+            padding: 10px;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        #chat-messages {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+        }
+        
+        #chat-input-container {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        #user-input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+        
+        #send-button {
+            margin-left: 10px;
+            padding: 8px 15px;
+            background: #6200ea;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+        
+        .message {
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+        
+        .user-message {
+            background: #e3f2fd;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            background: #f1f1f1;
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+        
+        /* Botón de toggle */
+        #toggle-chat {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #6200ea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1001;
+            display: none;
+        }
+        
+        /* Contenido principal (para compensar el menú lateral) */
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menú lateral -->
+    <nav class="nav">
+        <ul class="list">
+            <li class="list_item">
+                <div class="list_button">
+                    <i class="fa-solid fa-house" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Inicio</a>
+                </div>
+            </li>
+            <li class="list_item list_item--click">
+                <div class="list_button list_button--click">
+                    <i class="fa-solid fa-inbox" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Alcaldia de Cochabamba</a>
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAQRJREFUSEvt1jGKwkAYxfH/LFh4KFdQ8QR22+1FbD2ENlpZewJLtbHZcyys9k8GIowhMPNNRsOCaRPy472Z+RJHR5fryOUNv6z5/1G1pB4wBxbOuWubepITS+oDO2AMnIBRG9wC74HPIOURmDjnLjnJLfAM2AIfAeSTe/zPiifD/sWSvoB1DT8DQytugkviZjjAN/Aw+UzJs+AK/waWDbjf7b+xNc+GA3xVQ36AQQwvAddTPxeW1FR1EuobykpcHaumzZW0vllwqbNsSlwKNSWW1DQyTWc33P3JiSXVPxIHYGodlXfcAnfzWawGxut/BGIj0Ho/uWrri2PPv+FYQ8Xud1b1DbgGah88sBnaAAAAAElFTkSuQmCC" class="list_arrow"/>
+                </div>
+
+                <ul class="list_show">
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Visacion</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Certificacion de plano</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Catastro</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="list_item list_item--click">
+                <div class="list_button list_button--click">
+                    <i class="fa-solid fa-hotel" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Alcaldia de Sacaba</a>
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAQRJREFUSEvt1jGKwkAYxfH/LFh4KFdQ8QR22+1FbD2ENlpZewJLtbHZcyys9k8GIowhMPNNRsOCaRPy472Z+RJHR5fryOUNv6z5/1G1pB4wBxbOuWubepITS+oDO2AMnIBRG9wC74HPIOURmDjnLjnJLfAM2AIfAeSTe/zPiifD/sWSvoB1DT8DQytugkviZjjAN/Aw+UzJs+AK/waWDbjf7b+xNc+GA3xVQ36AQQwvAddTPxeW1FR1EuobykpcHaumzZW0vllwqbNsSlwKNSWW1DQyTWc33P3JiSXVPxIHYGodlXfcAnfzWawGxut/BGIj0Ho/uWrri2PPv+FYQ8Xud1b1DbgGah88sBnaAAAAAElFTkSuQmCC" class="list_arrow"/>
+                </div>
+
+                <ul class="list_show">
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Visacion</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Certificacion de plano</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Catastro</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="list_item">
+                <div class="list_button">
+                    <i class="fa-solid fa-city" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Derecho Reales</a>
+                </div>
+            </li>
+
+            <li class="list_item list_item--click">
+                <div class="list_button list_button--click">
+                    <i class="fa-solid fa-file" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Documentos</a>
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAQRJREFUSEvt1jGKwkAYxfH/LFh4KFdQ8QR22+1FbD2ENlpZewJLtbHZcyys9k8GIowhMPNNRsOCaRPy472Z+RJHR5fryOUNv6z5/1G1pB4wBxbOuWubepITS+oDO2AMnIBRG9wC74HPIOURmDjnLjnJLfAM2AIfAeSTe/zPiifD/sWSvoB1DT8DQytugkviZjjAN/Aw+UzJs+AK/waWDbjf7b+xNc+GA3xVQ36AQQwvAddTPxeW1FR1EuobykpcHaumzZW0vllwqbNsSlwKNSWW1DQyTWc33P3JiSXVPxIHYGodlXfcAnfzWawGxut/BGIj0Ho/uWrri2PPv+FYQ8Xud1b1DbgGah88sBnaAAAAAElFTkSuQmCC" class="list_arrow"/>
+                </div>
+
+                <ul class="list_show">
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Titulo de Propiedad</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Plano de lote</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Catastro</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="main-content">
+        <h1>Bienvenido al sistema</h1>
+        <p>Holii</p>
+    </div>
+
+    <!-- Botón para abrir/cerrar chat (visible cuando el chat está minimizado) -->
+    <button id="toggle-chat">💬</button>
+    
+    <!-- Contenedor del Chat -->
+    <div id="chat-container">
+        <div id="chat-header">
+            <span>DeepSeek Chat</span>
+            <span id="close-chat">×</span>
+        </div>
+        <div id="chat-messages">
+            <div class="message bot-message">¡Hola! Soy DeepSeek AI. ¿En qué puedo ayudarte hoy?</div>
+        </div>
+        <div id="chat-input-container">
+            <input type="text" id="user-input" placeholder="Escribe tu mensaje...">
+            <button id="send-button">Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        // Elementos del DOM
+        const chatContainer = document.getElementById('chat-container');
+        const toggleChatBtn = document.getElementById('toggle-chat');
+        const closeChatBtn = document.getElementById('close-chat');
+        const chatMessages = document.getElementById('chat-messages');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+        
+        // Minimizar/expandir chat
+        closeChatBtn.addEventListener('click', () => {
+            chatContainer.style.display = 'none';
+            toggleChatBtn.style.display = 'block';
+        });
+        
+        toggleChatBtn.addEventListener('click', () => {
+            chatContainer.style.display = 'flex';
+            toggleChatBtn.style.display = 'none';
+        });
+        
+        // Enviar mensaje al presionar Enter o el botón
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+        
+        sendButton.addEventListener('click', sendMessage);
+        
+        // Función para enviar mensaje (simulando respuesta de IA)
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+            
+            // Mostrar mensaje del usuario
+            chatMessages.innerHTML += `<div class="message user-message">${message}</div>`;
+            userInput.value = '';
+            
+            // Simular respuesta de la IA (en un caso real, aquí llamarías a la API de DeepSeek)
+            setTimeout(() => {
+                const responses = [
+                    "Interesante pregunta. DeepSeek AI está diseñada para ayudar con consultas técnicas, creativas y más.",
+                    "¡Buena reflexión! ¿Hay algo más en lo que pueda asistirte?",
+                    "Actualmente estoy aprendiendo. ¿Podrías reformular tu pregunta?"
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                chatMessages.innerHTML += `<div class="message bot-message">${randomResponse}</div>`;
+                chatMessages.scrollTop = chatMessages.scrollHeight; // Auto-scroll
+            }, 1000);
+        }
+
+        // Funcionalidad del menú desplegable
+        document.addEventListener('DOMContentLoaded', () => {
+            const listItems = document.querySelectorAll('.list_item--click');
+            
+            listItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const height = 0;
+                    const menu = item.querySelector('.list_show');
+                    const arrow = item.querySelector('.list_arrow');
+                    
+                    item.classList.toggle('arrow');
+                    
+                    if(menu.clientHeight == "0") {
+                        menu.style.display = 'block';
+                    } else {
+                        menu.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

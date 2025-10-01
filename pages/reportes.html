@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desempeño en Juicio</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="../styles/reporte.css" rel="stylesheet">
+    <link href="../styles/menu.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Menú Lateral -->
+    <nav class="nav">
+        <ul class="list">
+            <li class="list_item">
+                <div class="list_button">
+                    <i class="fa-solid fa-house" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Inicio</a>
+                </div>
+            </li>
+            
+            <li class="list_item list_item--click">
+                <div class="list_button list_button--click">
+                    <i class="fa-solid fa-scale-balanced" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Juicios</a>
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAQRJREFUSEvt1jGKwkAYxfH/LFh4KFdQ8QR22+1FbD2ENlpZewJLtbHZcyys9k8GIowhMPNNRsOCaRPy472Z+RJHR5fryOUNv6z5/1G1pB4wBxbOuWubepITS+oDO2AMnIBRG9wC74HPIOURmDjnLjnJLfAM2AIfAeSTe/zPiifD/sWSvoB1DT8DQytugkviZjjAN/Aw+UzJs+AK/waWDbjf7b+xNc+GA3xVQ36AQQwvAddTPxeW1FR1EuobykpcHaumzZW0vllwqbNsSlwKNSWW1DQyTWc33P3JiSXVPxIHYGodlXfcAnfzWawGxut/BGIj0Ho/uWrri2PPv+FYQ8Xud1b1DbgGah88sBnaAAAAAElFTkSuQmCC" class="list_arrow"/>
+                </div>
+
+                <ul class="list_show">
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Activos</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Histórico</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="list_item list_item--click">
+                <div class="list_button list_button--click">
+                    <i class="fa-solid fa-chart-line" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Desempeño</a>
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAQRJREFUSEvt1jGKwkAYxfH/LFh4KFdQ8QR22+1FbD2ENlpZewJLtbHZcyys9k8GIowhMPNNRsOCaRPy472Z+RJHR5fryOUNv6z5/1G1pB4wBxbOuWubepITS+oDO2AMnIBRG9wC74HPIOURmDjnLjnJLfAM2AIfAeSTe/zPiifD/sWSpoB1DT8DQytugkviZjjAN/Aw+UzJs+AK/waWDbjf7b+xNc+GA3xVQ36AQQwvAddTPxeW1FR1EuobykpcHaumzZW0vllwqbNsSlwKNSWW1DQyTWc33P3JiSXVPxIHYGodlXfcAnfzWawGxut/BGIj0Ho/uWrri2PPv+FYQ8Xud1b1DbgGah88sBnaAAAAAElFTkSuQmCC" class="list_arrow"/>
+                </div>
+
+                <ul class="list_show">
+                    <li class="list_inside">
+                        <a href="../pages/reportes.html" class="nav_link nav_link--inside">Análisis</a>
+                    </li>
+                    <li class="list_inside">
+                        <a href="#" class="nav_link nav_link--inside">Comparativas</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="list_item">
+                <div class="list_button">
+                    <i class="fa-solid fa-file-lines" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Documentos</a>
+                </div>
+            </li>
+            <li class="list_item">
+                <div class="list_button">
+                    <i class="fa-solid fa-file-lines" style="color: #ffffff;"></i>
+                    <a href="../pages/tablero.html" class="nav_link">Notas</a>
+                </div>
+            </li>
+
+            <li class="list_item">
+                <div class="list_button">
+                    <i class="fa-solid fa-gear" style="color: #ffffff;"></i>
+                    <a href="#" class="nav_link">Configuración</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <div class="content">
+        <h1>Análisis de Desempeño en Juicio</h1>
+        
+        <div class="dashboard">
+            <div class="chart-container">
+                <h2>Distribución de Respuestas</h2>
+                <div class="chart-wrapper">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <h2>Evolución del Desempeño</h2>
+                <div class="chart-wrapper">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="performance-summary">
+            <h2>Resumen de Desempeño</h2>
+            <p>El análisis muestra su desempeño durante el proceso judicial:</p>
+            <ul>
+                <li><strong>Gráfico circular:</strong> Relación entre respuestas correctas e incorrectas durante las audiencias.</li>
+                <li><strong>Gráfico lineal:</strong> Evolución de su desempeño a través de las diferentes etapas del juicio.</li>
+            </ul>
+            <p>Los colores pastel facilitan la visualización y análisis de los datos presentados.</p>
+        </div>
+    </div>
+
+    <script>
+        // Colores pastel para los gráficos
+        const pastelColors = {
+            green: '#a3e4d7',
+            blue: '#a4c8f0',
+            pink: '#f8c8dc',
+            yellow: '#f9e79f',
+            purple: '#d2b4de',
+            orange: '#f5cba7',
+            red: '#f5b7b1',
+            teal: '#a2d9ce'
+        };
+
+        // Configuración del gráfico de torta con colores pastel
+        const pieCtx = document.getElementById('pieChart').getContext('2d');
+        const pieChart = new Chart(pieCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Correctas (78%)', 'Incorrectas (22%)'],
+                datasets: [{
+                    data: [78, 22],
+                    backgroundColor: [
+                        pastelColors.green,
+                        pastelColors.pink
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            font: {
+                                size: 14
+                            },
+                            padding: 15,
+                            usePointStyle: true,
+                            pointStyle: 'circle'
+                        }
+                    },
+                    tooltip: {
+                        bodyFont: {
+                            size: 14
+                        },
+                        padding: 12
+                    }
+                },
+                cutout: '60%'
+            }
+        });
+        
+        // Configuración del gráfico de línea con colores pastel
+        const lineCtx = document.getElementById('lineChart').getContext('2d');
+        const lineChart = new Chart(lineCtx, {
+            type: 'line',
+            data: {
+                labels: ['Etapa 1', 'Etapa 2', 'Etapa 3', 'Etapa 4', 'Etapa 5', 'Etapa 6', 'Etapa 7', 'Etapa 8', 'Etapa 9'],
+                datasets: [{
+                    label: 'Puntos de Desempeño',
+                    data: [1500, 2500, 3500, 4200, 4800, 3800, 3200, 2800, 2000],
+                    borderColor: pastelColors.blue,
+                    backgroundColor: pastelColors.blue + '60',
+                    borderWidth: 3,
+                    pointBackgroundColor: pastelColors.purple,
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 1000,
+                        max: 5000,
+                        ticks: {
+                            stepSize: 1000,
+                            font: {
+                                size: 12
+                            }
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        bodyFont: {
+                            size: 14
+                        },
+                        padding: 12
+                    }
+                }
+            }
+        });
+
+        // Script para el menú desplegable
+        document.addEventListener('DOMContentLoaded', () => {
+            const listItems = document.querySelectorAll('.list_item--click');
+
+            listItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const listButton = item.querySelector('.list_button--click');
+                    const listShow = item.querySelector('.list_show');
+                    
+                    // Cerrar otros menús abiertos
+                    listItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.querySelector('.list_show').style.height = '0';
+                            otherItem.querySelector('.list_arrow').classList.remove('arrow');
+                        }
+                    });
+
+                    // Alternar el menú actual
+                    const height = listShow.style.height === '0px' || listShow.style.height === '' ? 
+                                  `${listShow.scrollHeight}px` : '0';
+                    
+                    listShow.style.height = height;
+                    listButton.querySelector('.list_arrow').classList.toggle('arrow');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

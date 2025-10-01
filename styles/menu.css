@@ -1,0 +1,99 @@
+/* Barra de navegación */
+.nav {
+    width: 250px;
+    background: #191824;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* Lista de elementos del navbar */
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list_item {
+    position: relative;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.list_button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    color: #303440;
+    cursor: pointer;
+}
+
+.list_button:hover {
+    background: #fe6141;
+    border-radius: 6px;
+    color: white;
+}
+
+.nav_link {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    flex: 1;
+}
+
+.list_arrow {
+    margin-left: auto;
+    transition: transform 0.3s ease;
+}
+
+.arrow .list_arrow {
+    transform: rotate(90deg);
+}
+
+.list_show {
+    height: 0;
+    overflow: hidden;
+    transition: height 0.4s ease;
+    border-left: 2px solid #ddd;
+    margin-left: 20px;
+}
+
+.list_inside {
+    padding: 10px 20px;
+    margin-bottom: 8px;
+}
+
+.nav_link--inside {
+    color: white;
+    font-size: 14px;
+    padding-left: 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    display: block;
+}
+
+.nav_link--inside:hover {
+    background: #fe6141;
+    border-radius: 6px;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .nav {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 10px 0;
+    }
+    
+    .content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
